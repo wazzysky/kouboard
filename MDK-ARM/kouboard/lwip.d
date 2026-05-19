@@ -71,4 +71,5 @@ kouboard\lwip.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/dhcp.h
 kouboard\lwip.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/timeouts.h
 kouboard\lwip.o: ../LWIP/Target/ethernetif.h
 kouboard\lwip.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/init.h
+kouboard\lwip.o: ../Core/Inc/board_led.h
 kouboard\lwip.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/sio.h

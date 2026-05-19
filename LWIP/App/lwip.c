@@ -23,6 +23,7 @@
 #include "lwip/init.h"
 #include "lwip/netif.h"
 #include "lwip/ip4_addr.h"
+#include "board_led.h"
 #if defined ( __CC_ARM )  /* MDK ARM Compiler */
 #include "lwip/sio.h"
 #endif /* MDK ARM Compiler */
@@ -169,18 +170,18 @@ static void ethernet_link_status_updated(struct netif *netif)
 /* USER CODE BEGIN 5 */
     if (netif_is_link_up(netif))
     {
-      HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_SET);
+      BoardLed_LinkUp();
     }
     else
     {
-      HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_RESET);
+      BoardLed_LinkDown();
     }
 /* USER CODE END 5 */
   }
   else /* netif is down */
   {
 /* USER CODE BEGIN 6 */
-    HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_RESET);
+    BoardLed_LinkDown();
 /* USER CODE END 6 */
   }
 }

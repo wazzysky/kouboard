@@ -401,9 +401,24 @@
               <FilePath>../Core/Src/gpio.c</FilePath>
             </File>
             <File>
+              <FileName>board_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/board_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>bringup_stage.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/bringup_stage.c</FilePath>
+            </File>
+            <File>
               <FileName>soft_spi.c</FileName>
               <FileType>1</FileType>
               <FilePath>../Core/Src/soft_spi.c</FilePath>
+            </File>
+            <File>
+              <FileName>retarget.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>../Core/Src/retarget.c</FilePath>
             </File>
             <File>
               <FileName>stm32f4xx_it.c</FileName>

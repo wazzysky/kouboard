@@ -59,15 +59,4 @@ kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/netif.h
 kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip_addr.h
 kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip4_addr.h
 kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6_addr.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/priv/tcp_priv.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/tcp.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/tcpbase.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip4.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip4.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/icmp.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/icmp.h
-kouboard\pbuf.o: ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/tcp.h
 kouboard\pbuf.o: D:\keil\ARM\ARMCC\Bin\..\include\string.h

@@ -98,6 +98,13 @@
 /*-----------------------------------------------------------------------------*/
 /* USER CODE BEGIN 1 */
 
+/* Bring-up note:
+ * Keep TCP out-of-sequence queue cleanup out of the periodic timeout path.
+ * The board currently validates basic Ethernet/lwIP bring-up and ping first;
+ * Modbus TCP can re-evaluate this after link and ICMP are stable.
+ */
+#define TCP_QUEUE_OOSEQ 0
+
 /* USER CODE END 1 */
 
 #ifdef __cplusplus

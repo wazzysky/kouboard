@@ -67,10 +67,10 @@ void Error_Handler(void);
 #define EXT_MISO_GPIO_Port GPIOA
 #define EXT_MOSI_Pin GPIO_PIN_10
 #define EXT_MOSI_GPIO_Port GPIOB
-#define WRONG_LED_Pin GPIO_PIN_6
-#define WRONG_LED_GPIO_Port GPIOB
-#define ERR_LED_Pin GPIO_PIN_7
-#define ERR_LED_GPIO_Port GPIOB
+#define AUX_LED1_Pin GPIO_PIN_6
+#define AUX_LED1_GPIO_Port GPIOB
+#define AUX_LED2_Pin GPIO_PIN_7
+#define AUX_LED2_GPIO_Port GPIOB
 #define ETH_LED_Pin GPIO_PIN_8
 #define ETH_LED_GPIO_Port GPIOB
 #define EXT_LED_Pin GPIO_PIN_9

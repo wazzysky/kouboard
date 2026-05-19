@@ -18,12 +18,11 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
-#include "lwip.h"
-#include "gpio.h"
+#include "board_led.h"
+#include "bringup_stage.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "soft_spi.h"
 
 /* USER CODE END Includes */
 
@@ -45,18 +44,12 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-static uint32_t heartbeat_tick = 0;
 
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 /* USER CODE BEGIN PFP */
-static void LAN8720_Reset(void);
-static void BoardLeds_AllOff(void);
-static void BoardLeds_AllOn(void);
-static void BoardLeds_TestPattern(void);
-static void BoardLeds_SetStage(uint8_t stage);
 
 /* USER CODE END PFP */
 
@@ -86,45 +79,19 @@ int main(void)
   /* USER CODE END Init */
 
   /* Configure the system clock */
-  SystemClock_Config();
+  /* Stage runners perform their own clock sequencing as needed. */
 
   /* USER CODE BEGIN SysInit */
 
   /* USER CODE END SysInit */
 
-  /* Initialize all configured peripherals */
-  MX_GPIO_Init();
   /* USER CODE BEGIN 2 */
-  BoardLeds_TestPattern();
-  BoardLeds_SetStage(1);
-
-  LAN8720_Reset();
-  BoardLeds_SetStage(2);
-
-  MX_LWIP_Init();
-  BoardLeds_SetStage(3);
-
-  SoftSPI_Init();
-  BoardLeds_SetStage(4);
-
+  BringupStage_RunSelected();
   /* USER CODE END 2 */
 
-  /* Infinite loop */
-  /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-    MX_LWIP_Process();
-
-    if (HAL_GetTick() - heartbeat_tick >= 500U)
-    {
-      heartbeat_tick = HAL_GetTick();
-      HAL_GPIO_TogglePin(EXT_LED_GPIO_Port, EXT_LED_Pin);
-    }
   }
-  /* USER CODE END 3 */
 }
 
 /**
@@ -173,76 +140,6 @@ void SystemClock_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-static void BoardLeds_AllOff(void)
-{
-  HAL_GPIO_WritePin(GPIOB, WRONG_LED_Pin | ERR_LED_Pin | ETH_LED_Pin | EXT_LED_Pin, GPIO_PIN_RESET);
-}
-
-static void BoardLeds_AllOn(void)
-{
-  HAL_GPIO_WritePin(GPIOB, WRONG_LED_Pin | ERR_LED_Pin | ETH_LED_Pin | EXT_LED_Pin, GPIO_PIN_SET);
-}
-
-static void BoardLeds_TestPattern(void)
-{
-  BoardLeds_AllOff();
-  HAL_Delay(100);
-  BoardLeds_AllOn();
-  HAL_Delay(100);
-  BoardLeds_AllOff();
-  HAL_Delay(100);
-
-  HAL_GPIO_WritePin(WRONG_LED_GPIO_Port, WRONG_LED_Pin, GPIO_PIN_SET);
-  HAL_Delay(100);
-  HAL_GPIO_WritePin(WRONG_LED_GPIO_Port, WRONG_LED_Pin, GPIO_PIN_RESET);
-
-  HAL_GPIO_WritePin(ERR_LED_GPIO_Port, ERR_LED_Pin, GPIO_PIN_SET);
-  HAL_Delay(100);
-  HAL_GPIO_WritePin(ERR_LED_GPIO_Port, ERR_LED_Pin, GPIO_PIN_RESET);
-
-  HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_SET);
-  HAL_Delay(100);
-  HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_RESET);
-
-  HAL_GPIO_WritePin(EXT_LED_GPIO_Port, EXT_LED_Pin, GPIO_PIN_SET);
-  HAL_Delay(100);
-  HAL_GPIO_WritePin(EXT_LED_GPIO_Port, EXT_LED_Pin, GPIO_PIN_RESET);
-}
-
-static void BoardLeds_SetStage(uint8_t stage)
-{
-  BoardLeds_AllOff();
-
-  switch (stage)
-  {
-    case 1:
-      HAL_GPIO_WritePin(WRONG_LED_GPIO_Port, WRONG_LED_Pin, GPIO_PIN_SET);
-      break;
-
-    case 2:
-      HAL_GPIO_WritePin(ERR_LED_GPIO_Port, ERR_LED_Pin, GPIO_PIN_SET);
-      break;
-
-    case 3:
-      HAL_GPIO_WritePin(ETH_LED_GPIO_Port, ETH_LED_Pin, GPIO_PIN_SET);
-      break;
-
-    case 4:
-      HAL_GPIO_WritePin(EXT_LED_GPIO_Port, EXT_LED_Pin, GPIO_PIN_SET);
-      break;
-
-    default:
-      break;
-  }
-}
-
-static void LAN8720_Reset(void)
-{
-  HAL_GPIO_WritePin(ETH_NRST_GPIO_Port, ETH_NRST_Pin, GPIO_PIN_RESET);
-  HAL_Delay(10);
-  HAL_GPIO_WritePin(ETH_NRST_GPIO_Port, ETH_NRST_Pin, GPIO_PIN_SET);
-  HAL_Delay(100);
-}
 
 /* USER CODE END 4 */
 
@@ -278,10 +175,7 @@ void Error_Handler(void)
   /* User can add his own implementation to report the HAL error return state */
   while (1)
   {
-    BoardLeds_AllOff();
-    HAL_Delay(80);
-    BoardLeds_AllOn();
-    HAL_Delay(80);
+    BoardLed_ErrorBlink();
   }
   /* USER CODE END Error_Handler_Debug */
 }
